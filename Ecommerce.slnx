@@ -1,3 +1,15 @@
 <Solution>
-  <Project Path="Ecommerce.Api/Ecommerce.Api.csproj" />
+  <Folder Name="/ApplicationCoreLayer/">
+    <Project Path="Ecommerce.Domain/ECommerce.Domain.csproj" Id="f14cb365-ea62-41a4-a451-b572a0fd3d0f" />
+    <Project Path="ECommerce.Services.Abstraction/ECommerce.Services.Abstraction.csproj" Id="edc1496a-d00c-4d47-b6b4-92854293460a" />
+    <Project Path="Ecommerce.Services/ECommerce.Services.csproj" Id="5cc6a183-2c5c-4fc7-9eb3-c5a226cb5781" />
+  </Folder>
+  <Folder Name="/InfrastructureLayer/">
+    <Project Path="ECommerce.Persistences/ECommerce.Persistences.csproj" Id="9d2f3add-0fc7-47d1-8743-24cb66f01416" />
+  </Folder>
+  <Folder Name="/PersentationLayer/">
+    <Project Path="Ecommerce.Api/Ecommerce.Api.csproj" />
+    <Project Path="ECommerce.Persentation/ECommerce.Persentation.csproj" Id="25c9f050-58ed-40d7-a259-82fe5283d70e" />
+  </Folder>
+  <Project Path="ECommerce.Shared/ECommerce.Shared.csproj" Id="99904866-f9f0-4856-ab1d-f137da53daee" />
 </Solution>
