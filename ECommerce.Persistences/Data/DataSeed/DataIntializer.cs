@@ -58,8 +58,14 @@ namespace ECommerce.Persistences.Data.DataSeed
         private void SeedDataFronJson<T, TKey>(string FileName, DbSet<T> dbset) where T : BaseEntity<TKey>
         {
             //C:\API\Ecommerce\ECommerce.Persistences\Data\DataSeed\JSONfile\brands.json
-            var FilePath = @"..\ECommerce.Persistences\Data\DataSeed\JSONfile"+ FileName;
-            if (!File.Exists(FilePath)) return;
+            var FilePath = @"..\ECommerce.Persistences\Data\DataSeed\JSONfile\" + FileName;
+            if (!File.Exists(FilePath))
+            {
+                Console.WriteLine($"File Not Found: {FilePath}");
+                return;
+            }
+
+            Console.WriteLine($"File Found: {FilePath}");
             try
             {
                 using var datastreams = File.OpenRead(FilePath);

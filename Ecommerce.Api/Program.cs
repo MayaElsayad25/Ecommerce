@@ -1,3 +1,6 @@
+using Ecommerce.Api.Extentions;
+using ECommerce.Domain.Contracts;
+using ECommerce.Persistences.Data.DataSeed;
 using ECommerce.Persistences.Data.DbContexts;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,8 +23,13 @@ namespace Ecommerce.Api
                 options.UseSqlServer(
                     builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+            builder.Services.AddScoped<IDataIntializer, DataIntializer>();
 
             var app = builder.Build();
+
+          
+            app.MigrateDatabase();
+            app.SeedDatabase();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
